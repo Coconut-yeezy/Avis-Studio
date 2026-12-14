@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3eedb">
+  <title>Avis Studio</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon-avis.svg">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./star-card.css">
+  <link rel="stylesheet" href="./magic-tree.css">
+</head>
+<body>
+  <main aria-label="穿过玻璃与星星纸片交互小样">
+    <canvas id="scene" aria-label="划过玻璃可翻动字片，向下滚动或点击下方按钮，穿过玻璃进入星星纸片空间"></canvas>
+    <div id="grain" aria-hidden="true"></div>
+    <h1 class="sr-only">Avis Studio</h1>
+    <header>
+      <img class="signature" src="./assets/title-previews/avis-studio-crayon.png" alt="Avis Studio">
+      <img class="signature signature-night" src="./assets/title-previews/avis-studio-crayon.png" alt="" aria-hidden="true">
+    </header>
+    <button id="hint" type="button"><span class="hint-mouse" aria-hidden="true"><span></span></span><img class="hint-lettering" src="./assets/scroll-to-step-inside-pixel.svg" alt="scroll to step inside"></button>
+    <section id="intro" lang="en" aria-label="About Avis" aria-hidden="true">
+      <img src="./assets/avis-intro-portfolio.png" width="1672" height="1551" alt="Hey!&#10;You've arrived at the portfolio of Avis – an MSc in Arts Technology and Business at Lingnan University. Blending AI, creativity, and business strategy, I combine engineering logic with artistic thinking to explore heritage digitization, visual systems, digital IP, and cultural business.&#10;Welcome to my creative universe!" draggable="false">
+    </section>
+    <section class="works" aria-label="作品展示位置">
+      <article class="work-slot work-left work-tea" data-work-index="0" aria-label="茶器与数字建模" aria-hidden="true" inert>
+        <figure class="work-picture">
+          <div class="work-art work-star-frame">
+            <a class="work-tea-link" href="https://coconut-yeezy.github.io/ATB001/" target="_blank" rel="noopener noreferrer" aria-label="查看茶器作品详情（在新标签页打开）">
+              <img class="work-tea-image" src="./assets/works/tea-heritage.png" width="1250" height="702" alt="茶桌上的传统茶器与蓝色数字建模界面" draggable="false">
+            </a>
+            <div class="work-frame-stitch" aria-hidden="true">
+              <img class="work-frame-star" src="./assets/star-cards/star-11.webp" style="--sx:0%;--sy:0%;--size:39px;--turn:-14deg" alt="" draggable="false">
+              <img class="work-frame-star" src="./assets/star-cards/star-06.webp" style="--sx:23%;--sy:0%;--size:18px;--turn:16deg" alt="" draggable="false">
+              <img class="work-frame-star" src="./assets/star-cards/star-02.webp" style="--sx:43%;--sy:0%;--size:22px;--turn:-10deg" alt="" draggable="false">
+              <img class="work-frame-star" src="./assets/star-cards/star-12.webp" style="--sx:62%;--sy:0%;--size:17px;--turn:10deg" alt="" draggable="false">
+              <img class="work-frame-star" src="./assets/star-cards/star-07.webp" style="--sx:79%;--sy:0%;--size:18px;--turn:-14deg" alt="" draggable="false">
+              <img class="work-frame-star" src="./assets/star-cards/star-07.webp" style="--sx:100%;--sy:0%;--size:33px;--turn:14deg" alt="" draggable="false">
+              <img class="work-frame-star" src="./assets/star-cards/star-02.webp" style="--sx:0%;--sy:33%;--size:20px;--turn:-22deg" alt="" draggable="false">
+              <img class="work-frame-star" src="./assets/star-cards/star-07.webp" style="--sx:0%;--sy:67%;--size:15px;--turn:9deg" alt="" draggable="false">
+              <img class="work-frame-star" src="./assets/star-cards/star-10.webp" style="--sx:100%;--sy:32%;--size:20px;--turn:20deg" alt="" draggable="false">
+              <img class="work-frame-star" src="./assets/star-cards/star-01.webp" style="--sx:100%;--sy:67%;--size:18px;--turn:-14deg" alt="" draggable="false">
+              <img class="work-frame-star" src="./assets/star-cards/star-02.webp" style="--sx:0%;--sy:100%;--size:33px;--turn:-13deg" alt="" draggable="false">
+              <img class="work-frame-star" src="./assets/star-cards/star-12.webp" style="--sx:20%;--sy:100%;--size:17px;--turn:14deg" alt="" draggable="false">
+              <img class="work-frame-star" src="./assets/star-cards/star-07.webp" style="--sx:39%;--sy:100%;--size:21px;--turn:-10deg" alt="" draggable="false">
+              <img class="work-frame-star" src="./assets/star-cards/star-01.webp" style="--sx:59%;--sy:100%;--size:18px;--turn:19deg" alt="" draggable="false">
+              <img class="work-frame-star" src="./assets/star-cards/star-06.webp" style="--sx:79%;--sy:100%;--size:19px;--turn:-13deg" alt="" draggable="false">
+              <img class="work-frame-star" src="./assets/star-cards/star-11.webp" style="--sx:100%;--sy:100%;--size:39px;--turn:14deg" alt="" draggable="false">
+            </div>
+          </div>
+          <figcaption class="work-detail-caption" lang="en">Click on the picture to view details.</figcaption>
+        </figure>
+        <div class="work-tea-notes project-notes" lang="en">
+          <p><span class="project-lead">Explore how tea is made and how ceramic teaware is used.</span> At a Song-dynasty tea table, follow four steps—grind, sift, pour, and whisk—to see what each tool does.</p>
+          <p>In the virtual kiln, switch between hare’s-fur and oil-spot glazes and drag a slider to compare their color and contrast.</p>
+          <p>Finally, try a <em>chabaixi</em>-inspired activity: stamp and layer plum blossoms and ripples on tea foam, then clear the surface to start again.</p>
+        </div>
+      </article>
+      <article class="work-slot work-left work-nuo" data-work-index="2" aria-labelledby="nuo-project-lead" aria-hidden="true" inert>
+        <figure class="work-picture nuo-poster">
+          <a class="nuo-poster-link" href="https://coconut-yeezy.github.io/ATB507-Nuo/" target="_blank" rel="noopener noreferrer" aria-label="查看万生护息神作品详情（在新标签页打开）">
+            <img class="work-art" src="./assets/works/life-protected.png" width="2113" height="3743" alt="万生护息神：以傩面具、花叶和动物为主题的黑金海报" draggable="false">
+          </a>
+          <figcaption class="work-detail-caption" lang="en">Click on the picture to view details.</figcaption>
+        </figure>
+        <div class="work-nuo-notes project-notes" lang="en">
+          <h2 class="project-lead" id="nuo-project-lead">A Thousand Wishes, A Thousand Guardians takes its starting point from Nanfeng Nuo dance, a ritual tradition concerned with protecting a community.</h2>
+          <p>Life Protected began with a wish for every living thing around me to stay healthy. A cat, a bird, foliage, and a medical cross give that wish a visible form.</p>
+          <p>In this portfolio, you can turn the mask to see the face, profile, and back; select details on Life Protected to read what they mean; and enlarge all seven cards. The web model is a simplified version of the original STL, which is intended for slicer checks before printing.</p>
+          <p>WeChat Mini Program codes offer a separate way to enter each card’s Kivicube AR scene.</p>
+        </div>
+      </article>
+    </section>
+    <div id="magic-stage" inert>
+      <div id="magic-tree-drag" aria-hidden="true"></div>
+      <section id="magic-notes" class="project-notes" lang="en" aria-labelledby="magic-project-lead">
+        <h2 id="magic-project-lead" class="project-lead">Bring a Christmas tree made of stars to life with your hands.</h2>
+        <p>Open your palm to scatter the stars, then make a fist to bring them back together.</p>
+        <p>Pinch your thumb and index finger together, then release to launch a shooting star from the treetop.</p>
+      </section>
+    </div>
+    <section id="magic-controls" lang="en" aria-labelledby="magic-title" hidden>
+      <div class="magic-heading"><img src="./assets/star-cards/star-02.webp" alt=""><h2 id="magic-title">Magic Christmas Tree</h2></div>
+      <p class="magic-instructions"><span>Open palm: light up</span> · <span>Move your hand left or right: turn</span> · <span>Pinch thumb and index finger, then release: meteor</span> · <span>Fist, then open: scatter</span> · <span>Fist again: gather</span></p>
+      <video muted playsinline hidden aria-label="Local camera preview"></video>
+      <div class="magic-actions">
+        <button type="button" data-camera aria-pressed="false" title="Camera video is processed only in your browser">Start Camera</button>
+        <button type="button" data-light>Light</button>
+        <button type="button" data-meteor>Meteor</button>
+        <button type="button" data-scatter>Scatter</button>
+        <button type="button" data-rotate="-1" aria-label="Rotate the tree left">↶</button>
+        <button type="button" data-rotate="1" aria-label="Rotate the tree right">↷</button>
+      </div>
+      <p role="status" aria-live="polite">Drag the tree to turn it, or try the buttons.</p>
+    </section>
+    <section id="contact" aria-labelledby="contact-title" aria-hidden="true" inert>
+      <h2 id="contact-title">Contact me</h2>
+      <div class="contact-row"><span class="contact-platform">Email</span><a id="contact-email" class="contact-value" href="mailto:ruierhong@ln.hk">ruierhong@ln.hk</a><button id="copy-email" class="contact-action" type="button" aria-label="复制邮箱地址">COPY</button></div>
+      <div class="contact-row"><span class="contact-platform">GitHub</span><span class="contact-value">Coconut-yeezy</span><a class="contact-action" href="https://github.com/Coconut-yeezy" target="_blank" rel="noopener noreferrer" aria-label="打开 GitHub 主页（新标签页）">OPEN</a></div>
+      <div class="star-card-contact-line">
+        <button id="star-card-trigger" type="button" aria-haspopup="dialog" aria-controls="star-card" lang="en" hidden><span aria-hidden="true">✦</span> Leave a message</button>
+        <p id="star-card-hint" lang="en" hidden>or pick a star from the jar</p>
+      </div>
+      <p id="contact-status" class="sr-only" role="status" aria-live="polite"></p>
+    </section>
+    <p id="loading" class="sr-only" role="status">正在展开纸片…</p>
+    <p id="error" role="alert" hidden></p>
+  </main>
+  <dialog id="star-card" aria-labelledby="star-card-title" lang="en">
+    <div class="star-card-panel">
+      <p class="star-card-kicker" aria-hidden="true">From the star jar</p>
+      <h2 id="star-card-title">Leave a message</h2>
+      <form class="star-card-form">
+        <label class="star-card-field">Name<input name="name" autocomplete="name" placeholder="Your name" maxlength="120" required></label>
+        <label class="star-card-field">Email<input name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required></label>
+        <label class="star-card-field">Message<textarea name="message" placeholder="Hello, I would like to connect…" maxlength="1600" required></textarea></label>
+        <div class="star-card-action">
+          <button class="star-card-send" type="submit">Send message <span aria-hidden="true">↗</span></button>
+          <p>Opens an email draft</p>
+        </div>
+      </form>
+      <p class="star-card-status" role="status" hidden>If your mail app didn’t open, <a class="star-card-draft">open the draft again</a>.</p>
+    </div>
+    <img class="star-card-star" src="./assets/star-cards/star-11.webp" alt="" draggable="false">
+    <button class="star-card-close" type="button" aria-label="Close message card" autofocus>×</button>
+  </dialog>
+  <div id="scroll-space" aria-hidden="true"></div>
+  <script src="./vendor/gsap.min.js"></script>
+  <script src="./vendor/ScrollTrigger.min.js"></script>
+  <script type="module" src="./study.js"></script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+:root { color-scheme: light; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; color: #171915; background: #f3eedb; }
+* { box-sizing: border-box; }
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
+body { margin: 0; overflow-x: hidden; overscroll-behavior-y: none; }
+#scene { position: fixed; inset: 0; display: block; width: 100vw; height: 100dvh; touch-action: pan-y; }
+#scroll-space { height: 270vh; pointer-events: none; }
+#grain { position: fixed; inset: 0; pointer-events: none; opacity: .09; mix-blend-mode: multiply; }
+header { position: fixed; left: 32px; right: 32px; display: flex; pointer-events: none; z-index: 2; }
+header { top: 22px; align-items: flex-start; }
+p { margin: 0; }
+.signature { width: 144px; height: auto; }
+.signature-night { position:absolute; left:0; top:0; opacity:var(--night,0); }
+button { color: inherit; font: inherit; cursor: pointer; }
+button:focus-visible { outline: 2px solid #267961; outline-offset: 6px; }
+button:disabled { opacity: .4; cursor: default; }
+#hint { position: fixed; z-index: 2; bottom: 70px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; justify-content: center; gap: 9px; width: 192px; height: 44px; padding: 0 13px; border: 1.5px solid #242821; border-radius: 28px; background: rgba(243, 238, 219, .9); color: #242821; box-shadow: 3px 3px 0 #242821; }
+#hint[hidden] { display: none; }
+#hint:hover { background: #f3eedb; }
+.hint-lettering { display: block; width: 140px; height: auto; }
+.hint-mouse { display: block; flex: 0 0 13px; width: 13px; height: 21px; border: 1.5px solid #242821; border-radius: 8px; }
+.hint-mouse span { display: block; width: 2px; height: 5px; margin: 4px auto 0; border-radius: 2px; background: #242821; }
+#error { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 22px; background: #f3eedb; border: 1px solid #242821; z-index: 3; font-size: 14px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@media (max-width: 600px) {
+  header { left: 16px; right: 16px; }
+  header { top: max(18px, env(safe-area-inset-top)); }
+  .signature { width: 78px; }
+  #hint { bottom: max(86px, env(safe-area-inset-bottom)); }
+}
+
+/* Preserve the supplied artwork proportions; depth motion stays on the slot. */
+.works { position:fixed; inset:0; pointer-events:none; }
+.work-slot { --art-height:68dvh; position:absolute; width:max-content; top:50%; left:50%; opacity:0; visibility:hidden; transform-origin:center; will-change:transform,opacity; }
+.work-slot[aria-hidden="false"] { pointer-events:auto; }
+.work-art { display:block; width:auto; height:auto; max-width:35vw; max-height:var(--art-height); transform-origin:center; }
+/* Show only the interior rectangle of the supplied 514 x 666 JPEG.
+   Cropping is display-only: the original asset stays intact. */
+.art-crop { position:relative; width:min(446px,35vw,calc(var(--art-height) * 446 / 606)); aspect-ratio:446 / 606; overflow:hidden; }
+.art-crop img { position:absolute; width:115.246637%; height:auto; left:-7.623318%; top:-4.950495%; max-width:none; }
+@media(max-width:700px), (max-aspect-ratio:9/10) {
+ .work-slot { --art-height:34dvh; }
+ .work-art { max-width:66vw; }
+ .art-crop { width:min(446px,66vw,calc(var(--art-height) * 446 / 606)); }
+}
+
+/* Small editorial color captions, separate from the artwork's hover transform. */
+.work-labels { position:fixed; inset:0; pointer-events:none; z-index:1; }
+.work-label { position:absolute; right:6vw; top:54%; width:6.5em; display:flex; flex-direction:column; align-items:flex-start; gap:12px; color:#393b36; font:400 clamp(14px,1.35vw,20px)/1.25 'SFMono-Regular',Consolas,'Liberation Mono',monospace; letter-spacing:.09em; text-transform:uppercase; opacity:0; visibility:hidden; transform:translateY(-50%); will-change:opacity,transform; }
+.work-number { font-size:.85em; }
+.work-swatch { display:block; width:28px; height:28px; border-radius:50%; background:var(--swatch); }
+@media(max-width:700px), (max-aspect-ratio:9/10) {
+ .work-label { right:2vw; top:31%; font-size:clamp(9px,2.8vw,11px); width:4.5em; gap:9px; }
+ .work-swatch { width:20px; height:20px; }
+}
+
+/* Welcome lettering is its own reversible scroll chapter after the glass. */
+#intro { position:fixed; left:3vw; top:48%; width:min(50vw,820px,max(280px,calc(136dvh - 245px))); z-index:1; pointer-events:none; opacity:0; visibility:hidden; transform:translateY(-50%); transform-origin:47vw calc(50% + 2dvh); will-change:opacity,transform; }
+#intro img { display:block; width:100%; height:auto; filter:contrast(.76) brightness(1.65); transform:scale(0.7744); transform-origin:left center; }
+@font-face { font-family:ContactPixel; src:url('./assets/fonts/Silkscreen-Regular.ttf') format('truetype'); font-display:swap; }
+#contact { position:fixed; left:7.5%; top:51%; width:39%; max-width:610px; color:var(--contact-ink,#7c746b); opacity:0; visibility:hidden; transform:translateY(-50%); will-change:opacity,transform; }
+#contact h2 { margin:0 0 26px; font-family:Georgia,'Times New Roman',serif; font-size:clamp(48px,6.3vw,96px); font-weight:700; letter-spacing:-.035em; line-height:1.15; color:var(--contact-heading,#3c3c39); }
+.contact-row { display:grid; grid-template-columns:1fr 2.3fr auto; align-items:center; gap:12px; min-height:52px; border-bottom:1px solid color-mix(in srgb,var(--contact-line,#9a9085) 40%,transparent); }
+.contact-row:first-of-type { border-top:1px solid var(--contact-line,#9a9085); }
+.contact-platform { font-size:clamp(10px,.94vw,15px); }
+.contact-value { font-size:clamp(11px,1.06vw,17px); color:inherit; text-decoration:none; white-space:nowrap; }
+a.contact-value:hover { text-decoration:underline; text-underline-offset:4px; }
+.contact-action { min-width:62px; height:28px; padding:0 8px; border:1px solid var(--contact-line,#9a9085); border-radius:0; background:transparent; color:var(--contact-ink,#7c746b); font:10px ContactPixel,monospace; letter-spacing:1px; }
+a.contact-action { display:inline-flex; align-items:center; justify-content:center; text-decoration:none; }
+.contact-action:hover:not(:disabled) { background:#fff8e62e; border-color:var(--contact-ink,#7c746b); }
+.contact-action:disabled { opacity:.72; }
+@media(max-width:900px), (max-aspect-ratio:9/10) {
+  #contact { left:7%; top:28%; width:86%; max-width:560px; }
+  #contact h2 { font-size:36px; margin-bottom:20px; }
+  .contact-row { gap:8px; min-height:46px; }
+  .contact-platform { font-size:10px; }
+  .contact-value { font-size:12px; }
+  .contact-action { min-width:50px; height:27px; font-size:9px; padding:0 5px; }
+}
+@media(max-width:700px) {
+  #intro { left:0; top:43%; width:min(100vw,max(280px,calc(118dvh - 145px))); transform-origin:50vw calc(50% + 7dvh); }
+}
+
+/* Tea project: paper mount and star garland. */
+.work-tea .work-star-frame {
+  --mat: clamp(15px,1.88vw,31px);
+  position: relative;
+  width: min(49vw,920px,calc(75dvh * 1.64));
+  max-width: none; max-height: none;
+  padding: var(--mat); border-radius: 12px;
+  border: 1px solid #fff7e7;
+  background-color: #f8edda;
+  background-image: url('./assets/star-cards/paper.webp'),linear-gradient(145deg,#fff6e7 15%,#f3dedb 100%);
+  background-blend-mode: soft-light,normal;
+  box-shadow: 0 13px 34px #6c51492c,0 2px 7px #74544a27,inset 0 0 0 4px #fff7eb71;
+}
+.work-tea-link { display:block; border-radius:3px; cursor:pointer; }
+.work-tea-link:focus-visible { outline:2px solid #725048; outline-offset:5px; }
+.work-tea-image {
+  display: block;
+  width: 100%; height: auto;
+  outline: 1px solid #8c71665b;
+  outline-offset: -1px;
+  border-radius: 3px;
+}
+.work-frame-stitch {
+  pointer-events: none;
+  position: absolute; inset: calc(var(--mat) * .47);
+  border: 1px dashed #b98b855e;
+  border-radius: 6px;
+}
+.work-frame-star {
+  position: absolute;
+  left: var(--sx); top: var(--sy);
+  width: min(var(--size),2.7vw); height: min(var(--size),2.7vw); object-fit: contain;
+  transform: translate(-50%,-50%) rotate(var(--turn));
+  filter: drop-shadow(1px 2px 1px #72504838);
+}
+@media (max-width:700px), (max-aspect-ratio:9/10) {
+  .work-tea .work-star-frame { width:min(73vw,550px); --mat: 13px; }
+  .work-frame-star { width: min(var(--size),4.4vw); height:min(var(--size),4.4vw); }
+}
+
+/* Project descriptions and image captions share a body-text style. */
+.project-notes, .work-detail-caption {
+  color:#362624;
+  font:400 clamp(16px,1.27vw,22px)/1.44 Georgia,'Times New Roman',serif;
+}
+.project-notes { width:min(30vw,522px); padding:clamp(20px,2.16vw,38px); }
+.work-picture { position:relative; margin:0; }
+.work-detail-caption {
+  position:absolute; inset:100% 0 auto; margin-top:clamp(13px,1.7dvh,22px); text-align:center;
+}
+.project-lead { display:block; margin:0 0 .42em; color:#3b2926; font-size:1.4em; font-weight:inherit; line-height:1.17; }
+.project-notes p + p { margin-top:.63em; }
+.work-tea-notes, .work-nuo-notes { position:absolute; left:calc(100% + clamp(25px,3.35vw,60px)); top:50%; transform:translateY(-50%); }
+.nuo-poster-link { display:block; cursor:pointer; }
+.nuo-poster-link:focus-visible { outline:2px solid #725048; outline-offset:5px; }
+@media(max-width:800px), (max-aspect-ratio:9/10) {
+  .work-tea { display:grid; justify-items:center; gap:clamp(12px,2dvh,20px); }
+  .work-tea .work-star-frame { width:min(84vw,520px,68dvh); --mat:clamp(10px,2vw,17px); }
+  .project-notes, .work-detail-caption { font-size:clamp(14px,2.6vw,18px); line-height:1.36; }
+  .project-notes { width:min(88vw,520px); padding:16px 18px; }
+  .work-detail-caption { position:static; margin-top:10px; }
+  .nuo-poster-link { width:fit-content; margin-inline:auto; }
+  .work-tea-notes, .work-nuo-notes { position:relative; top:auto; left:auto; transform:none; }
+  .work-nuo { display:grid; justify-items:center; gap:8px; --art-height:27dvh; }
+}
+@media(max-height:640px) and (max-width:800px) {
+  .work-tea .work-star-frame { width:min(79vw,48dvh); }
+  .work-nuo { gap:4px; --art-height:20dvh; }
+  .work-nuo-notes { padding-block:8px; }
+  .project-notes, .work-detail-caption { font-size:14px; }
+}

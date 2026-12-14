@@ -1,0 +1,80 @@
+/* Paper message card in the same palette as the selected star's atlas tile. */
+#star-card-trigger {
+  margin-top: 17px; display: inline-flex; align-items: center; gap: 8px; min-height: 36px;
+  padding: 5px 10px; border: 1px solid color-mix(in srgb,var(--contact-ink) 60%,transparent);
+  border-radius: 5px; background: #29262b28; color: var(--contact-ink);
+  font: 11px/1.3 ContactPixel, monospace;
+}
+#star-card-trigger[hidden] { display: none; }
+#star-card-trigger:hover { background: #fff8e629; }
+#star-card-trigger:focus-visible { outline-color: var(--contact-ink); outline-offset: 3px; }
+.star-card-contact-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+#star-card-hint { font-size: 12px; color: var(--contact-ink); }
+#scene[data-over-star] { cursor: pointer; }
+html:has(#star-card[open]) { overflow: hidden; }
+#star-card {
+  --star-tone: #e783a3;
+  overflow: visible; border: 0; padding: 0; background: transparent; color: #302427;
+  position: fixed; inset: 50% auto auto clamp(32px,13.5vw,260px); transform: translateY(-50%);
+  margin: 0; width: min(448px,calc(100vw - 32px)); max-width: none; max-height: none;
+}
+#star-card[open] { animation: star-card-in .24s ease-out both; }
+#star-card::backdrop { background: linear-gradient(90deg,#17161ca8,#24202a45 50%,#17161c13 88%); }
+@keyframes star-card-in { from { opacity: 0; scale: .965; } to { opacity: 1; scale: 1; } }
+.star-card-panel {
+  overflow: auto; overscroll-behavior: contain; touch-action: pan-y;
+  max-height: calc(100dvh - 62px); padding: 28px 32px 24px;
+  border: 1px solid #fff5df9e; border-radius: 18px;
+  background: linear-gradient(145deg,#fff5e9cc,#fff5e954),var(--star-tone);
+  background-image: url('./assets/star-cards/paper.webp'),linear-gradient(145deg,#fff5e9cc,#fff5e954);
+  background-blend-mode: soft-light, normal;
+  box-shadow: 0 18px 48px #130d185c,0 2px 10px #18101946,inset 0 0 0 4px #fff5e83e;
+}
+.star-card-kicker {
+  display: flex; align-items: center; gap: 8px; margin: 0 0 11px; color: #52403f;
+  font: 10px/1.4 ContactPixel, monospace; letter-spacing: .10em;
+}
+.star-card-kicker::before { content: ''; width: 8px; height: 8px; transform: rotate(45deg); background: var(--star-tone); border: 1px solid #33212c6c; border-radius: 1px; }
+#star-card-title { margin: 0 0 20px; color: #312528; font: 700 clamp(30px,7.5vw,43px)/1.02 Georgia,'Times New Roman',serif; letter-spacing: -.057em; }
+.star-card-star {
+  position: absolute; width: 83px; height: 84px; object-fit: contain; right: 42px; top: -21px;
+  transform: rotate(15deg); filter: drop-shadow(1px 6px 5px #39232346); pointer-events: none; user-select: none;
+}
+.star-card-close {
+  position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; padding: 0 0 2px;
+  display: grid; place-items: center; border: 1px solid #44323b56; border-radius: 50%;
+  color: #514047; background: #fff4e7d0; font-size: 21px; line-height: 1;
+}
+.star-card-close:hover { background: #fff4e7; }
+.star-card-form { display: grid; gap: 11px; }
+.star-card-field { display: grid; gap: 4px; color: #382b2e; font-size: 13px; font-weight: 650; line-height: 1.32; }
+.star-card-field :is(input,textarea) {
+  width: 100%; min-width: 0; margin: 0; padding: 9px 10px; border: 1px solid #6e525788; border-radius: 7px;
+  background: #fffbf1d1; color: #312528; font: 400 14px/1.25 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
+}
+.star-card-field input { min-height: 37px; }
+.star-card-field textarea { min-height: 71px; resize: vertical; }
+.star-card-field :is(input,textarea)::placeholder { color: #625256; opacity: 1; }
+#star-card :is(input,textarea,button,a):focus-visible { outline: 2px solid #593e4a; outline-offset: 2px; }
+.star-card-action { display: flex; align-items: center; flex-wrap: wrap; gap: 9px 11px; margin-top: 2px; }
+.star-card-send {
+  display: inline-flex; align-items: center; gap: 13px; min-height: 40px; padding: 7px 12px 7px 13px;
+  border: 1px solid #241923; border-radius: 7px; background: #33262e; color: #fff7e8;
+  font-size: 13px; font-weight: 650; box-shadow: 0 2px 0 #24192380; white-space: nowrap;
+}
+.star-card-send:hover { background: #483943; }
+.star-card-send span { font: 400 15px/1 monospace; }
+.star-card-action p, .star-card-status { color: #544349; font-size: 11px; line-height: 1.4; }
+.star-card-status { margin-top: 9px; }
+.star-card-draft { color: #382b2e; text-underline-offset: 2px; }
+@media (max-width: 900px), (max-aspect-ratio: 9/10) {
+  #star-card { inset-inline: 0; margin-inline: auto; }
+  #star-card::backdrop { background: #201d27a0; }
+  #star-card-trigger { margin-top: 11px; }
+}
+@media (max-width: 500px) {
+  .star-card-panel { padding: 24px 18px 20px; }
+  .star-card-star { width: 62px; height: 63px; right: 43px; top: -16px; }
+  .star-card-field :is(input,textarea) { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { #star-card[open] { animation: none; } }
